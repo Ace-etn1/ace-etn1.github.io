@@ -1,0 +1,16 @@
+{
+  "name": "rba-fx-rates",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.js",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  },
+  "dependencies": {
+    "csv-parse": "6.2.1"
+  }
+}

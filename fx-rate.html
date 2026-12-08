@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6dbefd">
+    <title>FX rate · Jeff Jiang</title>
+    <link rel="preload" href="assets/fonts/Chewy-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="assets/fx-rate/style.css">
+    <script type="module" src="assets/fx-rate/page.js"></script>
+</head>
+<body>
+    <nav class="topbar" aria-label="Page navigation">
+        <a href="index.html">Home</a>
+        <div class="section-links"><a href="photography.html">Photography</a><a href="professional.html">Professional</a><a href="two-truths-one-lie.html">2 Truths 1 Lie</a><a href="lets-connect.html">Connect</a><a href="links.html" aria-current="location">Links</a></div>
+    </nav>
+    <main>
+        <h1>FX rate</h1>
+        <section class="sheet" aria-label="RBA exchange rates">
+            <div class="toolbar">
+                <div>
+                    <span class="label">Last successful check</span>
+                    <time id="checked">Awaiting first check</time>
+                </div>
+                <button id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+            </div>
+            <table>
+                <thead><tr><th scope="col">Currency</th><th scope="col">Per A$1</th></tr></thead>
+                <tbody id="rates"></tbody>
+            </table>
+            <p id="status" role="status"></p>
+        </section>
+        <noscript>Enable JavaScript to refresh and save exchange rates.</noscript>
+    </main>
+</body>
+</html>

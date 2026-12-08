@@ -3,6 +3,50 @@
 # Photography ![OpenCollective](https://opencollective.com/photography/tiers/backer/badge.svg?label=backer&color=brightgreen)
 A jekyll website for photographers
 
+## FX rate
+
+Open **Links → FX rate**. Refresh checks the RBA's [F11.1 CSV](https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv). Each row shows the currency code and its latest published rate per A$1. The last successful check is shown in Sydney time. Reopening the page restores the last successful result saved in that browser.
+
+### Run locally
+
+Use Node.js 24 LTS, npm and Python 3. Start each terminal in the repository root.
+
+1. Start the Worker in the first terminal. It runs locally and needs internet access to the RBA.
+
+   ```powershell
+   cd _workers/fx-rate
+   npm ci
+   npm run dev
+   ```
+
+2. Serve the frontend from the second terminal.
+
+   ```powershell
+   python -m http.server 8000 --bind 127.0.0.1
+   ```
+
+3. Open [Links](http://127.0.0.1:8000/links.html), select **FX rate** and click **Refresh**. The local Worker also serves [the JSON result](http://127.0.0.1:8787/rates). To use a different Worker port, change the dev command and `localEndpoint` in [the frontend config](assets/fx-rate/config.js).
+
+### Deploy the Worker and frontend
+
+1. Create a [Cloudflare account](https://dash.cloudflare.com/sign-up). In **Workers & Pages**, choose your account's `workers.dev` subdomain if prompted. You can use this address with the site's existing GitHub Pages domain. [Cloudflare subdomain guide](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/)
+2. From the repository root, run the following commands and approve Wrangler's sign-in in your browser. The deploy command prints the Worker's HTTPS URL. [Cloudflare CLI guide](https://developers.cloudflare.com/workers/get-started/guide/)
+
+   ```powershell
+   cd _workers/fx-rate
+   npm ci
+   npx wrangler login
+   npm run deploy
+   ```
+
+3. Set `productionEndpoint` in [config.js](assets/fx-rate/config.js) to the printed URL with `/rates` appended, for example `https://rba-fx-rates.YOUR-SUBDOMAIN.workers.dev/rates`. Open that endpoint and confirm it returns eight rates.
+4. Commit the FX page, its assets, the Links card, the Worker folder and this README. Push them to the site's existing Pages publishing branch. If setting up Pages for the first time, choose **Settings → Pages → Deploy from a branch**, select the branch containing the site (currently `master` in this checkout), choose **/(root)** and save. [GitHub Pages guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+5. Open **Links → FX rate** on the published site and click **Refresh**. Frontend links and assets are relative, so the page also works under a repository subpath. After changing Worker code, run `npm run deploy` again from `_workers/fx-rate`.
+
+### Verify a refresh
+
+Run `npm test` from `_workers/fx-rate` to check series mapping and fallback across dates. In the browser, click Refresh twice. If the RBA data is unchanged, the second check updates the check time and keeps the displayed rates. Stop the Worker, then click Refresh again. The failure message should appear while the previous values and successful check time stay visible. Reopen the page at the same address to confirm the saved result is restored.
+
 ## Highlights
 1. Easy setup and you get a website of your own for __free__. No web hosting charges too.
 2. To add new pictures, you need to just upload them. __No code__ changes required.
